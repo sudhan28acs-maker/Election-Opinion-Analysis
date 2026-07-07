@@ -1,0 +1,33 @@
+============================================================
+  ELECTION OPINION ANALYSIS REPORT
+============================================================
+
+Total Tweets Analysed : 10
+
+  --- Candidate A ---
+    Positive Tweets : 2
+    Negative Tweets : 1
+    Neutral  Tweets : 3
+    Net Score       : 1
+    Confidence      : Tight race
+
+    [Top 3 Positive Tweets for Candidate A]
+      1. [Positive|score:2] Candidate A is bold and best leader.
+      2. [Positive|score:1] Candidate A is a great leader! I will vote for Candidate_A.
+      3. [Neutral|score:0] Candidate A offers hope and victory.
+
+  --- Candidate B ---
+    Positive Tweets : 1
+    Negative Tweets : 2
+    Neutral  Tweets : 1
+    Net Score       : -1
+    Confidence      : Trailing
+
+    [Top 3 Positive Tweets for Candidate B]
+      1. [Positive|score:1] Candidate B will win, they have great support!
+      2. [Neutral|score:0] Candidate B is an awesome leader, the best!
+      3. [Negative|score:-1] Candidate B is terrible and corrupt.
+
+============================================================
+  PREDICTED WINNER: Candidate A  (Net: 1 vs -1)
+============================================================

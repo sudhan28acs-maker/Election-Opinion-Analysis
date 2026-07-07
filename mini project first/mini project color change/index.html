@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Election Opinion Analyser</title>
+  <meta name="description" content="Online Election Opinion Analysis using Twitter data – powered by sentiment analysis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── BACKGROUND PARTICLES ── -->
+<div class="particles" id="particles"></div>
+
+<!-- ── HEADER ── -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon">🗳️</span>
+      <div>
+        <span class="logo-title">ElectionPulse</span>
+        <span class="logo-sub">Twitter Sentiment Analyser</span>
+      </div>
+    </div>
+    <div class="header-badge">Mini Project · Python Logic</div>
+  </div>
+</header>
+
+<!-- ── MAIN ── -->
+<main class="container">
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1 class="hero-title">Online Election Opinion<br/><span class="gradient-text">Analysis</span></h1>
+    <p class="hero-desc">Analyse tweets, detect sentiment, and predict the election winner — all in real time.</p>
+  </section>
+
+  <!-- Input Panel -->
+  <section class="card input-card" id="input-section">
+    <div class="card-header">
+      <span class="card-icon">📝</span>
+      <h2>Tweet Input</h2>
+      <span class="tag">One tweet per line</span>
+    </div>
+
+    <div class="input-actions">
+      <button class="btn btn-outline" id="btn-load-sample">Load Sample Tweets</button>
+      <button class="btn btn-outline" id="btn-clear">Clear</button>
+      <label class="btn btn-outline file-label" for="file-upload">
+        📂 Upload tweets.txt
+        <input type="file" id="file-upload" accept=".txt" style="display:none"/>
+      </label>
+    </div>
+
+    <textarea
+      id="tweet-input"
+      placeholder="Paste your tweets here…&#10;Tip: mention 'candidate a' or 'candidate b' in each tweet."
+      spellcheck="false"
+    ></textarea>
+
+    <div class="tweet-counter">
+      <span id="tweet-count">0 tweets detected</span>
+    </div>
+
+    <button class="btn btn-primary btn-analyse" id="btn-analyse">
+      <span class="btn-text">⚡ Analyse Tweets</span>
+    </button>
+  </section>
+
+  <!-- Results (hidden until analysis runs) -->
+  <section id="results-section" class="hidden">
+
+    <!-- Winner Banner -->
+    <div class="winner-banner" id="winner-banner">
+      <div class="winner-crown">👑</div>
+      <div class="winner-info">
+        <p class="winner-label">PREDICTED WINNER</p>
+        <h2 class="winner-name" id="winner-name">—</h2>
+        <p class="winner-scores" id="winner-scores"></p>
+      </div>
+      <div class="winner-pulse"></div>
+    </div>
+
+    <!-- Scorecards -->
+    <div class="scorecards">
+      <!-- Candidate A -->
+      <div class="scorecard card" id="card-a">
+        <div class="scorecard-header">
+          <span class="cand-badge badge-a">A</span>
+          <h3>Candidate A</h3>
+          <span class="net-score" id="net-a"></span>
+        </div>
+        <div class="sentiment-bars">
+          <div class="bar-row">
+            <span class="bar-label positive-lbl">😊 Positive</span>
+            <div class="bar-track"><div class="bar-fill positive-fill" id="bar-pos-a"></div></div>
+            <span class="bar-count" id="cnt-pos-a">0</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label negative-lbl">😠 Negative</span>
+            <div class="bar-track"><div class="bar-fill negative-fill" id="bar-neg-a"></div></div>
+            <span class="bar-count" id="cnt-neg-a">0</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label neutral-lbl">😐 Neutral</span>
+            <div class="bar-track"><div class="bar-fill neutral-fill" id="bar-neu-a"></div></div>
+            <span class="bar-count" id="cnt-neu-a">0</span>
+          </div>
+        </div>
+        <canvas class="donut" id="donut-a" width="120" height="120"></canvas>
+      </div>
+
+      <!-- Candidate B -->
+      <div class="scorecard card" id="card-b">
+        <div class="scorecard-header">
+          <span class="cand-badge badge-b">B</span>
+          <h3>Candidate B</h3>
+          <span class="net-score" id="net-b"></span>
+        </div>
+        <div class="sentiment-bars">
+          <div class="bar-row">
+            <span class="bar-label positive-lbl">😊 Positive</span>
+            <div class="bar-track"><div class="bar-fill positive-fill" id="bar-pos-b"></div></div>
+            <span class="bar-count" id="cnt-pos-b">0</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label negative-lbl">😠 Negative</span>
+            <div class="bar-track"><div class="bar-fill negative-fill" id="bar-neg-b"></div></div>
+            <span class="bar-count" id="cnt-neg-b">0</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label neutral-lbl">😐 Neutral</span>
+            <div class="bar-track"><div class="bar-fill neutral-fill" id="bar-neu-b"></div></div>
+            <span class="bar-count" id="cnt-neu-b">0</span>
+          </div>
+        </div>
+        <canvas class="donut" id="donut-b" width="120" height="120"></canvas>
+      </div>
+    </div>
+
+    <!-- Net Score Bar Chart -->
+    <div class="card chart-card">
+      <div class="card-header">
+        <span class="card-icon">📊</span>
+        <h2>Net Score Comparison</h2>
+      </div>
+      <div class="bar-chart" id="bar-chart">
+        <div class="bc-group">
+          <div class="bc-bar-wrap">
+            <div class="bc-bar bc-a" id="bc-bar-a"></div>
+          </div>
+          <div class="bc-label">Candidate A</div>
+          <div class="bc-val" id="bc-val-a">0</div>
+        </div>
+        <div class="bc-divider"></div>
+        <div class="bc-group">
+          <div class="bc-bar-wrap">
+            <div class="bc-bar bc-b" id="bc-bar-b"></div>
+          </div>
+          <div class="bc-label">Candidate B</div>
+          <div class="bc-val" id="bc-val-b">0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tweet Log -->
+    <div class="card tweet-log-card">
+      <div class="card-header">
+        <span class="card-icon">🐦</span>
+        <h2>Tweet Analysis Log</h2>
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="Candidate A">Cand. A</button>
+          <button class="filter-btn" data-filter="Candidate B">Cand. B</button>
+          <button class="filter-btn" data-filter="General">General</button>
+        </div>
+      </div>
+      <div class="tweet-list" id="tweet-list"></div>
+    </div>
+
+    <!-- Download Report -->
+    <div class="report-row">
+      <button class="btn btn-primary" id="btn-download">⬇️ Download Report</button>
+      <button class="btn btn-outline" id="btn-reanalyse">🔄 Re-analyse</button>
+    </div>
+
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Mini Project · Online Election Opinion Analysis Using Twitter · Python Sentiment Logic</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Election Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<h1>Election Dashboard (Top Tier ML Project)</h1>
+
+<input type="file" id="fileInput">
+<button onclick="uploadFile()">Upload CSV</button>
+
+<button onclick="loadData()">Run Analysis</button>
+
+<h2 id="result"></h2>
+
+<img src="/static/wordcloud.png" width="400">
+
+<div class="charts">
+    <canvas id="barChart"></canvas>
+    <canvas id="pieChart"></canvas>
+    <canvas id="avgChart"></canvas>
+    <canvas id="modelChart"></canvas>
+</div>
+
+<script>
+async function uploadFile() {
+    const file = document.getElementById("fileInput").files[0];
+    const formData = new FormData();
+    formData.append("file", file);
+
+    await fetch('/upload', { method: 'POST', body: formData });
+    alert("Uploaded!");
+}
+
+async function loadData() {
+    const res = await fetch('/analyze');
+    const data = await res.json();
+
+    document.getElementById("result").innerText =
+        "Winner: " + data.winner + 
+        " | Accuracy: " + (data.accuracy * 100).toFixed(2) + "%";
+
+    new Chart(document.getElementById("barChart"), {
+        type: 'bar',
+        data: {
+            labels: data.candidates,
+            datasets: [
+                { label: 'Positive', data: data.positive },
+                { label: 'Neutral', data: data.neutral },
+                { label: 'Negative', data: data.negative }
+            ]
+        }
+    });
+
+    new Chart(document.getElementById("pieChart"), {
+        type: 'pie',
+        data: {
+            labels: ['Positive', 'Neutral', 'Negative'],
+            datasets: [{
+                data: [
+                    data.positive[0]+data.positive[1],
+                    data.neutral[0]+data.neutral[1],
+                    data.negative[0]+data.negative[1]
+                ]
+            }]
+        }
+    });
+
+    new Chart(document.getElementById("avgChart"), {
+        type: 'line',
+        data: {
+            labels: data.candidates,
+            datasets: [{ label: 'Sentiment Score', data: data.avg }]
+        }
+    });
+
+    new Chart(document.getElementById("modelChart"), {
+        type: 'bar',
+        data: {
+            labels: Object.keys(data.model_accuracy),
+            datasets: [{
+                label: 'Model Accuracy',
+                data: Object.values(data.model_accuracy)
+            }]
+        }
+    });
+}
+</script>
+
+</body>
+</html>

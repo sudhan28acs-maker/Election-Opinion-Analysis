@@ -1,0 +1,10 @@
+
+--- Narendra Modi ---
+Positive: 4945  Negative: 1377  Neutral: 19361
+Net Score: 3568
+
+--- Rahul Gandhi ---
+Positive: 2141  Negative: 1031  Neutral: 11089
+Net Score: 1110
+
+PREDICTED WINNER: Narendra Modi  (Net: 3568 vs 1110)

@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+venv/
+env/
+.env
+.env.*
+*.sqlite3
+# IDE/editor
+.vscode/
+.idea/
+.DS_Store
+# node
+node_modules/
